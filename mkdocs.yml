@@ -1,0 +1,115 @@
+site_name: Okatana .NET SDK
+site_description: Complete C# SDK documentation for the Okatana external HTTP API
+copyright: Okatana documentation · MIT licensed software
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  language: en
+  font: false
+  logo: assets/logo-256.png
+  favicon: assets/favicon.ico
+  palette:
+    scheme: default
+    primary: white
+    accent: red
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.footer
+    - navigation.path
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - assets/stylesheets/okatana.css
+
+extra_javascript:
+  - assets/javascripts/okatana.js
+
+extra:
+  generator: false
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Configuration: getting-started/configuration.md
+      - Quickstart: getting-started/quickstart.md
+      - ASP.NET Core: getting-started/aspnet-core.md
+  - Guides:
+      - Authentication: guides/authentication.md
+      - Scopes: guides/scopes.md
+      - Architecture: guides/architecture.md
+      - Models and requests: guides/models-and-requests.md
+      - Partial updates: guides/partial-updates.md
+      - Relationship IDs: guides/relationship-ids.md
+      - Pagination: guides/pagination.md
+      - Retries and idempotency: guides/retries.md
+      - Rate limits: guides/rate-limits.md
+      - Errors: guides/errors.md
+      - Cancellation and timeouts: guides/cancellation-timeouts.md
+      - HttpClient integration: guides/httpclient.md
+      - Observability: guides/observability.md
+      - Security: guides/security.md
+      - Testing: guides/testing.md
+      - Production checklist: guides/production.md
+      - Upgrading: guides/upgrading.md
+      - Low-level client: guides/low-level-client.md
+  - API:
+      - Client: api/client.md
+      - Organizations: api/organizations.md
+      - Projects: api/projects.md
+      - Boards: api/boards.md
+      - Tickets: api/tickets.md
+      - Documents: api/documents.md
+  - Use cases:
+      - Overview: use-cases/index.md
+      - Project bootstrap: use-cases/project-bootstrap.md
+      - CI/CD releases: use-cases/ci-cd.md
+      - Incident response: use-cases/incident-response.md
+      - Document publishing: use-cases/document-publishing.md
+      - Analytics reporting: use-cases/analytics.md
+      - Ticket export: use-cases/export.md
+      - External synchronization: use-cases/synchronization.md
+      - Board migration: use-cases/board-migration.md
+      - Release notes: use-cases/release-notes.md
+  - Reference:
+      - Endpoint matrix: reference/endpoint-matrix.md
+      - OpenAPI contract: reference/openapi-contract.md
+      - Models: reference/models.md
+      - Requests: reference/requests.md
+      - Exceptions: reference/exceptions.md
+      - Compatibility: reference/compatibility.md
+      - External references: reference/sources.md
+  - Troubleshooting: troubleshooting.md
