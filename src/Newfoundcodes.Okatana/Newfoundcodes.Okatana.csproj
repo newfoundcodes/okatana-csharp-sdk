@@ -15,6 +15,7 @@
     <PackageTags>okatana;api;sdk;project-management;newfoundcodes</PackageTags>
     <PackageProjectUrl>https://okatana.newfoundcodes.com</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
