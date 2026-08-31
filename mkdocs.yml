@@ -1,5 +1,7 @@
 site_name: Okatana .NET SDK
 site_description: Complete C# SDK documentation for the Okatana external HTTP API
+repo_name: newfoundcodes/okatana-csharp-sdk
+repo_url: https://github.com/newfoundcodes/okatana-csharp-sdk
 copyright: Okatana documentation · MIT licensed software
 
 theme:
