@@ -46,5 +46,12 @@ jobs:
         with:
           name: nuget-package
           path: out
-      - name: Push to NuGet using Trusted Publishing
-        run: dotnet nuget push "out/*.nupkg" --source https://api.nuget.org/v3/index.json
+      
+      - name: Authenticate with NuGet via OIDC
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: newfoundcodes
+          
+      - name: Push to NuGet using temporary API Key
+        run: dotnet nuget push "out/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
