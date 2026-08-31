@@ -8,7 +8,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
     <PackageId>Newfoundcodes.Okatana</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Newfoundcodes</Authors>
     <Company>Newfoundcodes</Company>
     <Description>Typed .NET SDK for the Okatana external HTTP API.</Description>
