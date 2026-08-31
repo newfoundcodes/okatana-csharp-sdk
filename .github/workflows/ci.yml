@@ -16,6 +16,12 @@ jobs:
       - run: dotnet build Okatana.sln -c Release --no-restore
       - run: dotnet test Okatana.sln -c Release --no-build --collect:"XPlat Code Coverage"
       - run: dotnet pack src/Newfoundcodes.Okatana/Newfoundcodes.Okatana.csproj -c Release --no-build
+      - name: Upload NuGet package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-package
+          path: src/Newfoundcodes.Okatana/bin/Release/*.nupkg
+          if-no-files-found: error
 
   contract-and-docs:
     runs-on: ubuntu-latest
@@ -26,3 +32,19 @@ jobs:
           python-version: '3.x'
       - run: pip install -r requirements.txt
       - run: mkdocs build --strict
+
+  publish:
+    needs: [dotnet, contract-and-docs]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-package
+          path: out
+      - name: Push to NuGet using Trusted Publishing
+        run: dotnet nuget push "out/*.nupkg" --source https://api.nuget.org/v3/index.json
