@@ -1,0 +1,12 @@
+bin/
+obj/
+examples/bin/
+examples/obj/
+TestResults/
+site/
+.vs/
+.venv/
+.idea/
+*.user
+*.nupkg
+*.snupkg
